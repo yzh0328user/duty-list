@@ -85,14 +85,14 @@
         <div class="date" id="today"></div>
         <div class="duty">
             ✨今天值日：<br/>
-            <span id="duty1"></span> & <span id="duty2"></span>
+            <span id="duty1"></span> 
         </div>
 
         <div class="forecast">
             <div class="f-title">📌 预告</div>
-            <div>🌤 明天：<span id="t1_1"></span> & <span id="t1_2"></span></div>
-            <div>☀ 后天：<span id="t2_1"></span> & <span id="t2_2"></span></div>
-            <div>🌙 大后天：<span id="t3_1"></span> & <span id="t3_2"></span></div>
+            <div>🌤 明天：<span id="t1_1"></span></div>
+            <div>☀ 后天：<span id="t2_1"></span></div>
+            <div>🌙 大后天：<span id="t3_1"></span></div>
         </div>
 
         <div class="list-wrap">
@@ -105,12 +105,11 @@
         const nameList = ["黄丽欣","陈颖欣","余紫涵","卢泳锟","郑旺英","梁华","方柠","肖雯琳"];
         const startDateStr = "2026-11-30";
 
-        // 获取一组两个人
-        function getPair(offset){
-            let pos = (offset * 2) % nameList.length;
-            let a = nameList[pos];
-            let b = nameList[(pos+1)%nameList.length];
-            return {a,b};
+        
+        function getOne(offset){
+            let pos = offset % nameList.length;
+            
+            return nameList[pos];
         }
 
         function calc(){
@@ -118,24 +117,24 @@
             const now = new Date();
             const diffDay = Math.floor((now - start) / (1000 * 60 * 60 * 24));
 
-            const day0 = getPair(diffDay);
-            const day1 = getPair(diffDay + 1);
-            const day2 = getPair(diffDay + 2);
-            const day3 = getPair(diffDay + 3);
+            const day0 = getOne(diffDay);
+            const day1 = getOne(diffDay + 1);
+            const day2 = getOne(diffDay + 2);
+            const day3 = getOne(diffDay + 3);
 
             const year = now.getFullYear();
             const month = now.getMonth() + 1;
             const day = now.getDate();
 
             document.getElementById("today").innerText = `${year}-${month}-${day}`;
-            document.getElementById("duty1").innerText = day0.a;
-            document.getElementById("duty2").innerText = day0.b;
-            document.getElementById("t1_1").innerText = day1.a;
-            document.getElementById("t1_2").innerText = day1.b;
-            document.getElementById("t2_1").innerText = day2.a;
-            document.getElementById("t2_2").innerText = day2.b;
-            document.getElementById("t3_1").innerText = day3.a;
-            document.getElementById("t3_2").innerText = day3.b;
+            document.getElementById("duty1").innerText = day0;
+            
+            document.getElementById("t1_1").innerText = day1;
+            
+            document.getElementById("t2_1").innerText = day2;
+            
+            document.getElementById("t3_1").innerText = day3;
+            
 
             // 渲染学生列表
             let html = "";
