@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎀每日值日生</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        body{
+            background:#fff;
+            padding:30px;
+        }
+        .box{
+            margin: 0 auto;
+            max-width:420px;
+            padding: 40px;
+            background: #fff0f6;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(200, 80, 120, 0.12);
+        }
+        .title{
+            font-size: 38px;
+            font-weight: bold;
+            color: #c8648c;
+        }
+        .date{
+            margin: 20px 0;
+            color: #997;
+            font-size: 30px;
+        }
+        .duty{
+            font-size: 48px;
+            color: #e87aa4;
+            font-weight: bold;
+            margin: 25px 0;
+            line-height: 1.5;
+        }
+        .forecast{
+            margin-top:30px;
+            padding:25px;
+            background:#ffffff;
+            border-radius:18px;
+        }
+        .f-title{
+            font-weight:bold;
+            margin-bottom:12px;
+            color: #c8648c;
+            font-size:32px;
+        }
+        .forecast div{
+            margin:8px 0;
+            color:#776;
+            font-size:29px;
+        }
+        .list-wrap{
+            margin-top:25px;
+            background:#ffffff;
+            border-radius:15px;
+            padding:20px;
+        }
+        .list-title{
+            font-weight:bold;
+            color:#c8648c;
+            margin-bottom:10px;
+        }
+        .item{
+            padding: 8px 0;
+            color:#888;
+            font-size:28px;
+            border-bottom: 1px solid #f4dce4;
+        }
+        .item:last-child{
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="title">🎀 每日值日生</div>
+        <div class="date" id="today"></div>
+        <div class="duty">
+            ✨今天值日：<br/>
+            <span id="duty1"></span> & <span id="duty2"></span>
+        </div>
+
+        <div class="forecast">
+            <div class="f-title">📌 预告</div>
+            <div>🌤 明天：<span id="t1_1"></span> & <span id="t1_2"></span></div>
+            <div>☀ 后天：<span id="t2_1"></span> & <span id="t2_2"></span></div>
+            <div>🌙 大后天：<span id="t3_1"></span> & <span id="t3_2"></span></div>
+        </div>
+
+        <div class="list-wrap">
+            <div class="list-title">📋 全部同学</div>
+            <div id="studentList"></div>
+        </div>
+    </div>
+
+    <script>
+        const nameList = ["黄丽欣","陈颖欣","余紫涵","卢泳锟","郑旺英","梁华","方柠","肖雯琳"];
+        const startDateStr = "2026-11-30";
+
+        // 获取一组两个人
+        function getPair(offset){
+            let pos = (offset * 2) % nameList.length;
+            let a = nameList[pos];
+            let b = nameList[(pos+1)%nameList.length];
+            return {a,b};
+        }
+
+        function calc(){
+            const start = new Date(startDateStr);
+            const now = new Date();
+            const diffDay = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+
+            const day0 = getPair(diffDay);
+            const day1 = getPair(diffDay + 1);
+            const day2 = getPair(diffDay + 2);
+            const day3 = getPair(diffDay + 3);
+
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const day = now.getDate();
+
+            document.getElementById("today").innerText = `${year}-${month}-${day}`;
+            document.getElementById("duty1").innerText = day0.a;
+            document.getElementById("duty2").innerText = day0.b;
+            document.getElementById("t1_1").innerText = day1.a;
+            document.getElementById("t1_2").innerText = day1.b;
+            document.getElementById("t2_1").innerText = day2.a;
+            document.getElementById("t2_2").innerText = day2.b;
+            document.getElementById("t3_1").innerText = day3.a;
+            document.getElementById("t3_2").innerText = day3.b;
+
+            // 渲染学生列表
+            let html = "";
+            nameList.forEach(n=>{
+                html += `<div class="item">${n}</div>`;
+            })
+            document.getElementById("studentList").innerHTML = html;
+        }
+        calc();
+    </script>
+</body>
+</html>
